@@ -1,0 +1,6 @@
+# the page and say.mjs need nothing; tests need pytest; the rest is for repeating the measurements
+pytest
+numpy
+scipy
+piper-tts
+faster-whisper

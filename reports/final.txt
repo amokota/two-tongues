@@ -1,0 +1,15 @@
+tr2: brands                   n=100  closest is the right word: as written 8%, respelled 23%;  in the first five: 29% -> 42%
+tr2: common                   n=200  closest is the right word: as written 3%, respelled 14%;  in the first five: 9% -> 28%
+tr2: rarer                    n=200  closest is the right word: as written 6%, respelled 21%;  in the first five: 22% -> 41%
+voice tr3                listener asr    brands                               n=100  as written 48%  respelled 81%   letters wrong 18% -> 8%
+voice tr3                listener asr    common                               n=200  as written 17%  respelled 33%   letters wrong 28% -> 30%
+voice tr3                listener asr    rarer                                n=200  as written 16%  respelled 21%   letters wrong 28% -> 35%
+eval/sentences/dev.txt
+found 39 of 39 English words; 0 of 81 Turkish words changed by mistake
+eval/sentences/test1.txt
+found 78 of 78 English words; 0 of 293 Turkish words changed by mistake
+eval/sentences/test2.txt
+found 54 of 57 English words; 0 of 261 Turkish words changed by mistake
+first contact: test1 75 of 78 found, 1 of 293 changed by mistake; test2 52 of 57 found, 1 of 261 changed by mistake
+
+earlier version, voice Cem, small recogniser: brands 21% -> 39%, common 10% -> 13%, rarer 14% -> 12%

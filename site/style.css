@@ -1,0 +1,20 @@
+:root { --ink: #1d1b16; --soft: #625c50; --line: #d9d3c6; --bg: #fffdf8; --wash: #f4efe4; --mark: #a3380c; --field: #fff; font: 17px/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f1ece1; --soft: #b5ad9d; --line: #45403a; --bg: #1b1917; --wash: #282522; --mark: #ff9d70; --field: #23201d; } }
+* { box-sizing: border-box; } body { margin: 0; } [hidden] { display: none !important; }
+header, main, .notes { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 40px; padding-bottom: 28px; } .name { margin: 0 0 24px; font-weight: 650; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 16px; max-width: 16em; text-wrap: balance; }
+.lead { font-size: 1.12rem; max-width: 40em; margin: 0; }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding-bottom: 48px; }
+label, h2 { display: block; font-size: 1.05rem; font-weight: 650; margin: 0 0 10px; }
+textarea, #out { width: 100%; min-height: 260px; padding: 16px; font: inherit; font-size: 1.1rem; line-height: 1.7; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: inherit; }
+textarea { resize: vertical; display: block; } #out { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--wash); border-color: transparent; }
+#out button { font: inherit; color: var(--mark); background: none; border: 0; border-bottom: 2px solid currentColor; padding: 0; cursor: pointer; font-weight: 600; } #out button.guessed { border-bottom-style: dotted; } #out button.same { font-weight: inherit; color: inherit; border-bottom: 1px solid var(--line); } #out button[aria-expanded=true] { background: var(--mark); color: var(--bg); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn { min-height: 46px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 6px; background: none; font: inherit; font-weight: 600; color: inherit; cursor: pointer; } .btn:hover { background: var(--wash); } .btn.primary { background: var(--ink); color: var(--bg); } .btn.primary:hover { opacity: .86; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.quiet { color: var(--soft); font-size: .94rem; margin: 12px 0 0; } .quiet:empty { display: none; }
+#edit { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); } h3 { margin: 0 0 10px; font-size: 1.2rem; } #edit label { font-weight: 400; margin-bottom: 6px; } #say { width: 100%; max-width: 22em; min-height: 46px; padding: 0 12px; font: inherit; border: 1px solid var(--soft); border-radius: 6px; background: var(--field); color: inherit; }
+.notes { padding-bottom: 56px; } .notes h2 { font-size: 1.3rem; margin-top: 8px; } .notes ul { padding-left: 1.1em; max-width: 44em; } .notes li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 40px; } th { text-align: left; font-size: .94rem; } td, th { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; } td:nth-child(n+2) { width: 9.5em; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } header, main, .notes { padding-left: 18px; padding-right: 18px; } header { padding-top: 24px; } textarea, #out { min-height: 180px; } #samples, #samples tbody, #samples tr, #samples td { display: block; width: auto; } #samples thead { display: none; } #samples td { border: 0; padding: 0; } #samples tr { padding: 14px 0; border-bottom: 1px solid var(--line); } #samples td:nth-child(n+2) { display: inline-block; margin: 10px 10px 0 0; width: auto; } }

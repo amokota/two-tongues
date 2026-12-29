@@ -1,0 +1,1 @@
+(?=.)(?:l[ıiuü]|l[ıiuü]k|c[ıiuü]|s[ıiuü]z)?(?:l[ae]r)?(?:[ıiuü]m[ıiuü]z|[ıiuü]n[ıiuü]z|[ıiuü]m|[ıiuü]n|s?[ıiuü]|m|n)?(?:n?[ıiuü]n|[yn]?[ıiuü]|[yn]?[ae]|n?[dt][ae]n?|y?l[ae]|c[ae])?(?:ki(?:l[ae]r)?)?(?:d[ıiuü]r|yd[ıiuü]|ym[ıiuü]ş|y[ıiuü]m)?
