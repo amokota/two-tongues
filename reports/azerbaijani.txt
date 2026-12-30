@@ -1,0 +1,21 @@
+kokoro: brands                   n=100  closest is the right word: as written 15%, respelled 28%;  in the first five: 40% -> 49%
+kokoro: common                   n=194  closest is the right word: as written 7%, respelled 21%;  in the first five: 22% -> 44%
+kokoro: rarer                    n=193  closest is the right word: as written 12%, respelled 26%;  in the first five: 27% -> 48%
+mms: brands                   n=100  closest is the right word: as written 8%, respelled 20%;  in the first five: 27% -> 46%
+mms: common                   n=194  closest is the right word: as written 2%, respelled 6%;  in the first five: 10% -> 19%
+mms: rarer                    n=193  closest is the right word: as written 5%, respelled 10%;  in the first five: 16% -> 28%
+voice kokoro             listener asr    brands                               n=100  as written 47%  respelled 72%   letters wrong 17% -> 11%
+voice kokoro             listener asr    common                               n=194  as written 17%  respelled 25%   letters wrong 29% -> 34%
+voice kokoro             listener asr    rarer                                n=193  as written 19%  respelled 27%   letters wrong 25% -> 31%
+voice mms                listener asr    brands                               n=100  as written 23%  respelled 51%   letters wrong 32% -> 24%
+voice mms                listener asr    common                               n=194  as written 10%  respelled 8%   letters wrong 31% -> 45%
+voice mms                listener asr    rarer                                n=193  as written 13%  respelled 6%   letters wrong 29% -> 46%
+eval/sentences_az/dev.txt
+found 12 of 12 English words; 0 of 39 other words changed by mistake
+eval/sentences_az/test1.txt
+found 43 of 47 English words; 0 of 159 other words changed by mistake
+eval/sentences_az/test2.txt
+found 41 of 44 English words; 0 of 137 other words changed by mistake
+eval/sentences_az/test3.txt
+found 35 of 36 English words; 0 of 131 other words changed by mistake
+first contact: test1 42 of 47 found, 0 of 159 changed by mistake; test2 39 of 44, 0 of 137; test3 33 of 36, 0 of 131

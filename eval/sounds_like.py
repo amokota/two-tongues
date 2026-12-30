@@ -1,5 +1,5 @@
-"""No speech recogniser: is the Turkish voice's word closer in sound to an English voice saying that word than to the same voice saying 199 other words?
-python eval/sounds_like.py models_folder turkish_voice"""
+"""No speech recogniser: is the voice's word closer in sound to an English voice saying that word than to the same voice saying 199 other words?
+python eval/sounds_like.py models_folder voice   (kokoro and mms are the Azerbaijani voices)"""
 import json, sys, pathlib; H = pathlib.Path(__file__).parent; sys.path.insert(0, str(H))
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, scipy.signal as sg; from scipy.fftpack import dct
@@ -16,12 +16,12 @@ def dtw(A, B):
 def ranks(a): X, E = a; return [[int((np.array([dtw(x, e) for e in E]) < dtw(x, E[i])).sum()) for x in xs] for i, xs in X]
 if __name__ == "__main__":
     from listen import say
-    folder, voice = sys.argv[1:3]; j = json.load(open(H.parent / "site/words.json", encoding="utf8")); S = dict((l.split(" ", 1) + [l])[:2] for l in j["strong"].split("\n"))
-    sets = {n: open(H / f"words/{n}.txt", encoding="utf8").read().split() for n in (sys.argv[3:] or ("brands", "common", "rarer"))}
+    folder, voice = sys.argv[1:3]; az = voice in ("kokoro", "mms"); where = "voices_az" if az else "voices"; j = json.load(open(H.parent / ("site/words.az.json" if az else "site/words.json"), encoding="utf8")); S = dict((l.split(" ", 1) + [l])[:2] for k in ("both", "weak", "strong") for l in j[k].split("\n"))
+    sets = {n: open(H / f"words/{n}.txt", encoding="utf8").read().split() for n in (sys.argv[3:] or ("brands", "common", "rarer"))}; sets = {n: [w for w in ws if w in S] for n, ws in sets.items()}
     with ProcessPoolExecutor(6) as ex:
         ch = lambda T, v: [a for b in ex.map(say, [(f"{folder}/voices/{v}.onnx", T[i:i + 20]) for i in range(0, len(T), 20)]) for a in b]
         for n, ws in sets.items():
             E = [feat(a) for a in ex.submit(say, (f"{folder}/voices/en_US-lessac-medium.onnx", ws)).result()]
-            with ProcessPoolExecutor(6) as e2: T = [a for b in e2.map(say, [(f"{folder}/voices/{voice}.onnx", (ws + [S[w] for w in ws])[i:i + 35]) for i in range(0, 2 * len(ws), 35)]) for a in b]
+            with ProcessPoolExecutor(6) as e2: T = [a for b in e2.map(say, [(f"{folder}/{where}/{voice}.onnx", (ws + [S[w] for w in ws])[i:i + 35]) for i in range(0, 2 * len(ws), 35)]) for a in b]
             X = [(i, (feat(T[i]), feat(T[i + len(ws)]))) for i in range(len(ws))]; r = np.array([y for b in ex.map(ranks, [(X[i:i + 10], E) for i in range(0, len(X), 10)]) for y in b])
             print(f"{voice}: {n:24} n={len(ws)}  closest is the right word: as written {np.mean(r[:, 0] == 0):.0%}, respelled {np.mean(r[:, 1] == 0):.0%};  in the first five: {np.mean(r[:, 0] < 5):.0%} -> {np.mean(r[:, 1] < 5):.0%}", flush=True)

@@ -2,7 +2,8 @@
 import glob, os, re, sys, pathlib
 import numpy as np, scipy.signal as sg
 FRAMES = ["Bugün {} hakkında konuştuk.", "Bence {} çok önemli.", "Dün akşam {} için bekledik.", "Bana {} lazım dedi.", "Yeni {} nerede diye sordu.", "Herkes {} istiyor artık.", "Bu hafta {} konusunu bitirdik.", "Ali {} ile ilgileniyor."]
-def norm(x): return re.sub(r"[^a-zçğöşü0-9]", "", x.replace("İ", "i").replace("I", "ı").lower().replace("ı", "i"))
+FRAMES_AZ = ["Bu gün {} haqqında danışdıq.", "Məncə {} çox vacibdir.", "Dünən axşam {} üçün gözlədik.", "Mənə {} lazımdır dedi.", "Yeni {} haradadır deyə soruşdu.", "Hamı {} istəyir artıq.", "Bu həftə {} mövzusunu bitirdik.", "Əli {} ilə maraqlanır."]
+def norm(x): return re.sub(r"[^a-zçğöşüə0-9]", "", x.replace("İ", "i").replace("I", "ı").lower().replace("ı", "i"))
 def dist(a, b):
     p = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -14,7 +15,7 @@ class Listener:
     def __init__(self, folder, voice, model="asr"):
         for d in glob.glob(sys.prefix + "/Lib/site-packages/nvidia/*/bin"): os.add_dll_directory(d); os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
         from faster_whisper import WhisperModel; from piper import PiperVoice
-        self.v = PiperVoice.load(f"{folder}/{voice}.onnx"); self.m = WhisperModel(f"{folder}/../{model}", device="cuda", compute_type="int8_float16"); self.cache = {}
+        self.v = voice and PiperVoice.load(f"{folder}/{voice}.onnx"); self.m = WhisperModel(f"{folder}/../{model}", device="cuda", compute_type="int8_float16"); self.cache = {}
     def speak(self, t):
         if t not in self.cache:
             from piper import SynthesisConfig
@@ -43,6 +44,7 @@ def say(jobs):
     "(voice file, texts) -> 16 kHz sounds; made for a pool of processes"
     global V
     import numpy as np, scipy.signal as sg
+    if re.search(r"(kokoro|mms)\.onnx$", jobs[0]): import voices_az; return [(sg.resample_poly(a, 16000, sr) * 32767).clip(-32767, 32767).astype("int16") for a, sr in (voices_az.speak(jobs[0], t) for t in jobs[1])]
     from piper import PiperVoice, SynthesisConfig
     if V is None:
         import onnxruntime as ort; V = PiperVoice.load(jobs[0]); o = ort.SessionOptions(); o.intra_op_num_threads = 1; o.inter_op_num_threads = 1; V.session = ort.InferenceSession(jobs[0], sess_options=o, providers=["CPUExecutionProvider"])

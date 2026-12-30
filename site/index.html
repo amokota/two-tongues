@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two Tongues: English words in a Turkish voice</title>
-<meta name="description" content="Rewrites the English words in a Turkish text so that any Turkish text-to-speech voice says them right.">
+<title>Two Tongues: English words in a Turkish or Azerbaijani voice</title>
+<meta name="description" content="Rewrites the English words in a Turkish or Azerbaijani text so that any voice of that language says them right.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <p class="name">Two Tongues</p>
-  <h1>A Turkish voice that can say “Game of Thrones”</h1>
-  <p class="lead">Turkish text-to-speech reads English words with Turkish letters: “feedback” comes out as “feh-ed-back”. Paste your text here. The English words are found and respelled, and you give the result to any Turkish voice.</p>
+  <h1><span data-lang="a">A Turkish</span> voice that can say “Game of Thrones”</h1>
+  <p class="lead">Text-to-speech reads English words with <span data-lang>Turkish</span> letters: “feedback” comes out as “feh-ed-back”. Paste your text here. The English words are found and respelled, and you give the result to any <span data-lang>Turkish</span> voice.</p>
+  <fieldset id="lang"><legend>Language of your text</legend><label><input type="radio" name="lang" value="tr" checked> Türkçe</label><label><input type="radio" name="lang" value="az"> Azərbaycanca</label></fieldset>
 </header>
 <main>
   <section>
-    <label for="in">Your Turkish text</label>
+    <label for="in">Your <span data-lang>Turkish</span> text</label>
     <textarea id="in" lang="tr" rows="9" spellcheck="false"></textarea>
     <div class="actions"><button class="btn" id="play-in" hidden>Listen to this</button></div>
   </section>
@@ -23,7 +24,7 @@
     <div id="out" lang="tr" aria-labelledby="out-title" aria-live="polite"></div>
     <div class="actions"><button class="btn primary" id="copy">Copy text</button><button class="btn" id="play-out" hidden>Listen to this</button></div>
     <p class="quiet" id="status"></p>
-    <p class="quiet" id="novoice" hidden>This browser has no Turkish voice, so it cannot read your own text aloud. Edge and most phones have one. The recordings below work everywhere.</p>
+    <p class="quiet" id="novoice" hidden>This browser has no <span data-lang>Turkish</span> voice, so it cannot read your own text aloud. <span id="have">Edge and most phones have one.</span> The recordings below work everywhere.</p>
     <form id="edit" hidden>
       <h3 id="edit-word"></h3>
       <label for="say">Written for the voice as</label>
@@ -34,16 +35,16 @@
 </main>
 <section class="notes">
   <h2>Hear the difference</h2>
-  <p class="quiet">The same open Turkish voice both times. Only the spelling changed.</p>
+  <p class="quiet">The same open <span data-lang>Turkish</span> voice both times. Only the spelling changed.</p>
   <table id="samples"><thead><tr><th scope="col">Sentence</th><th scope="col">As written</th><th scope="col">Respelled</th></tr></thead><tbody></tbody></table>
   <h2>Good to know</h2>
   <ul>
     <li>Your text stays in this browser. Nothing is sent anywhere.</li>
     <li>Underlined words were respelled. Press one to change its spelling or leave it alone; your choices are remembered in this browser.</li>
     <li>A dotted line marks a word that is in no dictionary. Its sound was guessed, so listen to it.</li>
-    <li>The accent stays Turkish. The aim is that a listener recognises the word.</li>
+    <li>The accent stays <span data-lang>Turkish</span>. The aim is that a listener recognises the word.</li>
   </ul>
-  <p class="quiet">Voice in the recordings: Piper voice “Cem” by Turkish AI, MIT licence. Pronunciations: CMU Pronouncing Dictionary.</p>
+  <p class="quiet">Voices in the recordings: Piper voice “Cem” by Turkish AI, MIT licence; Azerbaijani Kokoro voice by orucexe, Apache 2.0. Pronunciations: CMU Pronouncing Dictionary.</p>
 </section>
 <script type="module" src="app.js"></script>
 </body>
