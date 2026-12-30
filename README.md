@@ -87,4 +87,4 @@ So the gain is large for the words people really mix into Turkish and small for 
 
 ## Credits
 
-[CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) · Turkish word list: [Zemberek](https://github.com/ahmetaa/zemberek-nlp) (Apache 2.0) · word counts: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0) · recordings on the page: voice "Cem", MIT.
+[CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) · Turkish word list: [Zemberek](https://github.com/ahmetaa/zemberek-nlp) (Apache 2.0) · word counts: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0) · recordings on the page: voice "Cem", MIT.
